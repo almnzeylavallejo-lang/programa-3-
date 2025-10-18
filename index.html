@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tabla de Multiplicar</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #74b9ff, #a29bfe);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+    }
+    .contenedor {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 320px;
+    }
+    input, button {
+      margin: 10px 0;
+      padding: 10px;
+      width: 90%;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #6c5ce7;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #341f97;
+    }
+    table {
+      margin: 15px auto;
+      border-collapse: collapse;
+      width: 100%;
+    }
+    td {
+      border: 1px solid #ccc;
+      padding: 8px;
+    }
+    tr:nth-child(even) {
+      background: #f1f2f6;
+    }
+    #resultado {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #2d3436;
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <h2>Tabla de Multiplicar</h2>
+    <input type="number" id="valorA" placeholder="Número base (a)">
+    <input type="number" id="valorX" placeholder="Hasta qué número (x)">
+    <button onclick="mostrarTabla()">Mostrar Tabla</button>
+    <div id="resultado"></div>
+  </div>
+
+  <script>
+    // Función que genera la tabla de multiplicar sin mostrar a * 5
+    function generarTabla(a, x) {
+      const tabla = [];
+      for (let i = 0; i <= x; i++) {
+        if (i === 5) continue; // Salta la multiplicación con 5
+        tabla.push(`${a} × ${i} = ${a * i}`);
+      }
+      return tabla;
+    }
+
+    // Función que toma los valores y muestra la tabla en HTML
+    function mostrarTabla() {
+      const a = parseInt(document.getElementById("valorA").value);
+      const x = parseInt(document.getElementById("valorX").value);
+      const contenedor = document.getElementById("resultado");
+
+      if (isNaN(a) || isNaN(x)) {
+        contenedor.textContent = "⚠️ Ingresa valores numéricos válidos.";
+        return;
+      }
+
+      if (x < 0) {
+        contenedor.textContent = "⚠️ El número final (x) debe ser mayor o igual a 0.";
+        return;
+      }
+
+      const tabla = generarTabla(a, x);
+      if (tabla.length === 0) {
+        contenedor.textContent = "⚠️ No hay resultados.";
+        return;
+      }
+
+      // Crear tabla HTML
+      let html = "<table>";
+      tabla.forEach(fila => {
+        html += `<tr><td>${fila}</td></tr>`;
+      });
+      html += "</table>";
+
+      contenedor.innerHTML = html;
+    }
+  </script>
+</body>
+</html>
